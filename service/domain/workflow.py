@@ -1,5 +1,5 @@
 """Bind the online feed, facts, planning and review operations."""
-from . import feeds, handoffs, operations, planning
+from . import feeds, handoffs, kiln_batches, operations, planning
 from . import pottery_turnover as rules
 
 
@@ -8,6 +8,7 @@ def configure(db):
     operations.configure(db)
     planning.configure(db)
     handoffs.configure(db)
+    kiln_batches.configure(db)
 
 
 def stage(db, data):
@@ -43,6 +44,8 @@ ACTIONS = {
     "inspect-handoff": handoffs.detail,
     "list-pending-handoffs": handoffs.inbox,
     "inspect-claimed-slots": handoffs.conflicts,
+    "arrange-kiln-batch": kiln_batches.arrange,
+    "inspect-kiln-batch": kiln_batches.inspect,
     "feed-publications": feeds.history,
     "fact-history": operations.timeline,
     "facts-at": operations.by_subject,

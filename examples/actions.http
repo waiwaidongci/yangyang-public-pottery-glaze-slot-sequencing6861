@@ -120,3 +120,32 @@ Content-Type: application/json
   "dry_minimum": 360,
   "dry_maximum": 660
 }
+
+###
+
+# 5. Expected HTTP 200 — 需先按 fixtures/demo.json 步骤 15–20 准备 kiln 槽位与器物回报
+POST {{base}}/v1/actions/arrange-kiln-batch
+Content-Type: application/json
+
+{
+  "run_id": "night-run-1",
+  "kiln": "kiln-night",
+  "known_at": 1796684000,
+  "small_seconds": 2700,
+  "large_seconds": 5400,
+  "pieces": [
+    {"piece": "cup-N1", "finish": "matte", "temperature": "cone-6", "ware_cm": 12, "size": "small"},
+    {"piece": "cup-N2", "finish": "matte", "temperature": "cone-6", "ware_cm": 14, "size": "small"},
+    {"piece": "vase-N3", "finish": "matte", "temperature": "cone-6", "ware_cm": 48, "size": "large"}
+  ]
+}
+
+###
+
+# 6. Expected HTTP 200
+POST {{base}}/v1/actions/inspect-kiln-batch
+Content-Type: application/json
+
+{
+  "run_id": "night-run-1"
+}

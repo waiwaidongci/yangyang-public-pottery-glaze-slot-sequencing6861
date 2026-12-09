@@ -18,3 +18,12 @@
 | 12 | `open-glaze-turnover` | `state` |
 | 13 | `review-glaze-turnover` | `state`、`sequence` |
 | 14 | `review-glaze-turnover` | `state`、`sequence` |
+| 15 | `stage-glaze-room-calendar` | `accepted`（含 kiln 槽位） |
+| 16 | `publish-glaze-room-calendar` | `version` |
+| 17–20 | `record-clay-piece-progress` | `event`（三只干燥、一只未干） |
+| 21 | `recommend-glaze-turnover` | `status`、`version` |
+| 22 | `open-glaze-turnover` | `state`、`sequence` |
+| 23 | `review-glaze-turnover` | `state`、`sequence` |
+| 24 | `arrange-kiln-batch` | `status`、`batches`、`missed`、`excluded` |
+| 25 | `arrange-kiln-batch` | 同一 `run_id` 重试返回原结果 |
+| 26 | `inspect-kiln-batch` | `status` |

@@ -47,6 +47,7 @@ service/             业务服务包
     operations.py      Track source-independent live facts, including timestamped corrections and removals.
     planning.py        Save recommendations along with the evidence and usage claims each proposes.
     pottery_turnover.py Sequence a glazing bench slot and a verified rack collection handoff.
+    kiln_batches.py    Pack dry, same-temperature and same-glaze pieces into one decided kiln-run batch.
     workflow.py        Bind the online feed, facts, planning and review operations.
 tests/               领域规则、持久化、HTTP 与 CLI 的回归测试
 fixtures/            演示步骤及可复用业务示例输入

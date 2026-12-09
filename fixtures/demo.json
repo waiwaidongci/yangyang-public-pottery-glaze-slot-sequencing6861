@@ -264,5 +264,333 @@
       "state": "completed",
       "sequence": 3
     }
+  },
+  {
+    "action": "stage-glaze-room-calendar",
+    "data": {
+      "feed": "kiln-feed",
+      "rows": [
+        {
+          "id": "bench-N",
+          "kind": "bench",
+          "room": "south",
+          "finishes": [
+            "matte"
+          ],
+          "max_dimension": 60,
+          "start_at": 1796683800,
+          "end_at": 1796684600,
+          "buffer": 60,
+          "priority": 5
+        },
+        {
+          "id": "rack-N",
+          "kind": "rack",
+          "room": "south",
+          "finishes": [
+            "matte"
+          ],
+          "max_dimension": 60,
+          "start_at": 1796684500,
+          "end_at": 1796687000,
+          "buffer": 60,
+          "priority": 5
+        },
+        {
+          "id": "kiln-night",
+          "kind": "kiln",
+          "room": "south",
+          "finishes": [
+            "matte"
+          ],
+          "max_dimension": 60,
+          "start_at": 1796690000,
+          "end_at": 1796693600,
+          "buffer": 0,
+          "priority": 5
+        },
+        {
+          "id": "kiln-dawn",
+          "kind": "kiln",
+          "room": "south",
+          "finishes": [
+            "matte"
+          ],
+          "max_dimension": 60,
+          "start_at": 1796697200,
+          "end_at": 1796704400,
+          "buffer": 0,
+          "priority": 5
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 4
+    }
+  },
+  {
+    "action": "publish-glaze-room-calendar",
+    "data": {
+      "feed": "kiln-feed",
+      "expected_version": 1,
+      "reason": "发布晚班釉烧窑次日历"
+    },
+    "expect": {
+      "version": 2
+    }
+  },
+  {
+    "action": "record-clay-piece-progress",
+    "data": {
+      "fact_id": "kiln-ready-1",
+      "subject": "cup-N1",
+      "recorded_at": 1796683900,
+      "effective_at": 1796683900,
+      "state": {
+        "kind": "piece",
+        "status": "ready",
+        "ready_at": 1796683800
+      },
+      "expected_event": 0
+    },
+    "expect": {
+      "event": 4
+    }
+  },
+  {
+    "action": "record-clay-piece-progress",
+    "data": {
+      "fact_id": "kiln-ready-2",
+      "subject": "cup-N2",
+      "recorded_at": 1796683905,
+      "effective_at": 1796683905,
+      "state": {
+        "kind": "piece",
+        "status": "ready",
+        "ready_at": 1796683800
+      },
+      "expected_event": 0
+    },
+    "expect": {
+      "event": 5
+    }
+  },
+  {
+    "action": "record-clay-piece-progress",
+    "data": {
+      "fact_id": "kiln-ready-3",
+      "subject": "vase-N3",
+      "recorded_at": 1796683910,
+      "effective_at": 1796683910,
+      "state": {
+        "kind": "piece",
+        "status": "ready",
+        "ready_at": 1796683800
+      },
+      "expected_event": 0
+    },
+    "expect": {
+      "event": 6
+    }
+  },
+  {
+    "action": "record-clay-piece-progress",
+    "data": {
+      "fact_id": "kiln-wet-4",
+      "subject": "cup-N4",
+      "recorded_at": 1796683915,
+      "effective_at": 1796683915,
+      "state": {
+        "kind": "piece",
+        "status": "wet",
+        "ready_at": 1796683800
+      },
+      "expected_event": 0
+    },
+    "expect": {
+      "event": 7
+    }
+  },
+  {
+    "action": "recommend-glaze-turnover",
+    "data": {
+      "plan_id": "vase-glaze",
+      "known_at": 1796683950,
+      "start_at": 1796684000,
+      "end_at": 1796687000,
+      "piece": "vase-N3",
+      "room": "south",
+      "finish": "matte",
+      "ware_cm": 48,
+      "bench_seconds": 200,
+      "dry_minimum": 300,
+      "dry_maximum": 900
+    },
+    "expect": {
+      "status": "recommendations",
+      "version": 2
+    }
+  },
+  {
+    "action": "open-glaze-turnover",
+    "data": {
+      "plan_id": "vase-glaze",
+      "option_id": "bench-N+rack-N",
+      "handoff": "vase-review",
+      "actor": "op-lin",
+      "at": 1796683960
+    },
+    "expect": {
+      "state": "review",
+      "sequence": 1
+    }
+  },
+  {
+    "action": "review-glaze-turnover",
+    "data": {
+      "handoff": "vase-review",
+      "expected_sequence": 1,
+      "action": "approve",
+      "actor": "op-mira",
+      "at": 1796683965,
+      "note": "复核本地状态和候选承诺"
+    },
+    "expect": {
+      "state": "approved",
+      "sequence": 2
+    }
+  },
+  {
+    "action": "arrange-kiln-batch",
+    "data": {
+      "run_id": "night-run-1",
+      "kiln": "kiln-night",
+      "known_at": 1796684000,
+      "small_seconds": 2700,
+      "large_seconds": 5400,
+      "pieces": [
+        {
+          "piece": "cup-N1",
+          "finish": "matte",
+          "temperature": "cone-6",
+          "ware_cm": 12,
+          "size": "small"
+        },
+        {
+          "piece": "cup-N2",
+          "finish": "matte",
+          "temperature": "cone-6",
+          "ware_cm": 14,
+          "size": "small"
+        },
+        {
+          "piece": "vase-N3",
+          "finish": "matte",
+          "temperature": "cone-6",
+          "ware_cm": 48,
+          "size": "large"
+        },
+        {
+          "piece": "cup-N4",
+          "finish": "matte",
+          "temperature": "cone-6",
+          "ware_cm": 10,
+          "size": "small"
+        }
+      ]
+    },
+    "expect": {
+      "run_id": "night-run-1",
+      "status": "loaded",
+      "version": 2,
+      "batches": [
+        {
+          "pieces": [
+            "cup-N1",
+            "cup-N2"
+          ],
+          "size": "small",
+          "temperature": "cone-6",
+          "finish": "matte",
+          "fire_seconds": 2700
+        }
+      ],
+      "missed": [
+        {
+          "piece": "vase-N3",
+          "reason": "batch_exceeds_run_duration",
+          "handoffs": [
+            "vase-review"
+          ],
+          "disposition": {
+            "kind": "next_firing",
+            "kiln": "kiln-dawn",
+            "start_at": 1796697200,
+            "end_at": 1796704400
+          }
+        }
+      ],
+      "excluded": [
+        {
+          "piece": "cup-N4",
+          "reason": "not_dry_enough"
+        }
+      ]
+    }
+  },
+  {
+    "action": "arrange-kiln-batch",
+    "data": {
+      "run_id": "night-run-1",
+      "kiln": "kiln-night",
+      "known_at": 1796684000,
+      "small_seconds": 2700,
+      "large_seconds": 5400,
+      "pieces": [
+        {
+          "piece": "cup-N1",
+          "finish": "matte",
+          "temperature": "cone-6",
+          "ware_cm": 12,
+          "size": "small"
+        },
+        {
+          "piece": "cup-N2",
+          "finish": "matte",
+          "temperature": "cone-6",
+          "ware_cm": 14,
+          "size": "small"
+        },
+        {
+          "piece": "vase-N3",
+          "finish": "matte",
+          "temperature": "cone-6",
+          "ware_cm": 48,
+          "size": "large"
+        },
+        {
+          "piece": "cup-N4",
+          "finish": "matte",
+          "temperature": "cone-6",
+          "ware_cm": 10,
+          "size": "small"
+        }
+      ]
+    },
+    "expect": {
+      "run_id": "night-run-1",
+      "status": "loaded"
+    }
+  },
+  {
+    "action": "inspect-kiln-batch",
+    "data": {
+      "run_id": "night-run-1"
+    },
+    "expect": {
+      "run_id": "night-run-1",
+      "kiln": "kiln-night",
+      "status": "loaded"
+    }
   }
 ]

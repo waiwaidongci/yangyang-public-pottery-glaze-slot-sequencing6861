@@ -13,8 +13,8 @@ def normalize(row):
     feeds.fields(row, FIELDS)
     start, end = feeds.interval(row)
     kind = row["kind"]
-    if kind not in ("bench", "rack"):
-        raise ValueError("Room calendar entry must be a bench or a rack")
+    if kind not in ("bench", "rack", "kiln"):
+        raise ValueError("Room calendar entry must be a bench, rack or kiln")
     buffer = feeds.number(row["buffer"], "buffer", 0, 3600)
     if buffer >= end - start:
         raise ValueError("Transition buffer must be shorter than the slot")
@@ -89,6 +89,8 @@ def propose(rows, request, states, start, end, booked):
     available = defaultdict(list)
     omitted = {}
     for row in rows:
+        if row["kind"] not in ("bench", "rack"):
+            continue  # Kiln runs are sequenced by kiln batch arrangement, not turnover.
         rejected = eligible(row, request, states.get(row["id"]), start, end)
         if row["id"] == request["piece"]:
             rejected = "piece_identifier_collision"
@@ -139,7 +141,7 @@ def room_windows(db, data):
     known = feeds.timestamp(data["known_at"], "known_at")
     active = feeds.active(db)
     facts = operations.snapshot(db, known, start)
-    candidate = {"bench": [], "rack": []}
+    candidate = {"bench": [], "rack": [], "kiln": []}
     for row in feeds.rows(db, active["feed"]):
         fact = facts.get(row["id"])
         blocked = fact and (fact.state["kind"] != "slot" or not fact.state["open"])
